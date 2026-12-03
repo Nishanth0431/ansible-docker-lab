@@ -1,0 +1,9 @@
+---
+- hosts: webservers
+
+  tasks:
+    - name: Copy website file
+      copy:
+        src: index.html
+        dest: /tmp/index.html
+

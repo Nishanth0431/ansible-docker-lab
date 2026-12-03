@@ -1,0 +1,14 @@
+---
+- hosts: webservers
+  become: yes
+
+  vars:
+    employee: Nishanth
+    server_name: web01
+
+  tasks:
+
+    - name: Deploy template
+      template:
+        src: templates/index.j2
+        dest: /var/www/html/index.html

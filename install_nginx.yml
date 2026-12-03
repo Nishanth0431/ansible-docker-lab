@@ -1,0 +1,19 @@
+---
+- hosts: webservers
+  become: yes
+  tasks:
+    - name: Install nginx in webservers
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+    - name: start nginx
+      service:
+        name: nginx
+        state: started
+    - name: Enable nginx
+      service:
+        name: nginx
+        enabled: yes
+
+
