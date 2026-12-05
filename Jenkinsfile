@@ -3,17 +3,17 @@ pipeline {
 
     stages {
 
-        stage('Hello') {
+        stage('Checkout') {
             steps {
-                sh 'echo Hello Nishanth'
+                git 'https://github.com/Nishanth0431/ansible-docker-lab.git'
             }
         }
 
-        stage('System Info') {
+        stage('Deploy with Ansible') {
             steps {
-                sh 'hostname'
-                sh 'whoami'
-                sh 'date'
+                sh '''
+                ansible-playbook -i inventory docker_setup.yml -u nishanth
+                '''
             }
         }
     }
